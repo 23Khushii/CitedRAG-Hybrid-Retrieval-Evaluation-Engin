@@ -1,0 +1,15 @@
+.git
+.venv
+venv
+.vscode
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.env
+.env.*
+data/
+qdrant_storage/
+evaluation/results/
+evaluation/annotation_review.json
+*.log

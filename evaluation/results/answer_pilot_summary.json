@@ -1,0 +1,23 @@
+{
+  "bm25": {
+    "evaluated_questions": 3,
+    "faithfulness": 0.5714,
+    "faithfulness_sample_count": 1,
+    "factual_correctness": 0.5,
+    "abstention_accuracy": 0.6667
+  },
+  "dense": {
+    "evaluated_questions": 3,
+    "faithfulness": 0.75,
+    "faithfulness_sample_count": 2,
+    "factual_correctness": 1.0,
+    "abstention_accuracy": 1
+  },
+  "hybrid": {
+    "evaluated_questions": 3,
+    "faithfulness": 0.8333,
+    "faithfulness_sample_count": 2,
+    "factual_correctness": 0.835,
+    "abstention_accuracy": 1
+  }
+}

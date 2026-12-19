@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: .
+      target: backend
+    init: true
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data:ro
+      - ./evaluation/results:/app/evaluation/results:ro
+      - ./.env:/app/.env:ro
+      - citedrag_index:/app/qdrant_storage
+      - citedrag_model_cache:/model-cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).close()"]
+      interval: 10s
+      timeout: 8s
+      start_period: 5m
+      retries: 12
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+    init: true
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      CITEDRAG_API_URL: http://api:8000
+
+volumes:
+  citedrag_index:
+  citedrag_model_cache:
